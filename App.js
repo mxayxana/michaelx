@@ -1,7 +1,6 @@
 // creating toggle menu
 const hamburgerIcon = document.getElementById('hamburger-icon');
 const navMenu = document.getElementById('nav-menu');
-
 const menuItems = navMenu.querySelectorAll('li');
 
 const body = document.body;
@@ -49,11 +48,17 @@ function toggleDarkMode() {
     if (isDark) {
         // If it WAS dark, we are now entering LIGHT mode (Milk Tea Spill)
         // We need to run the RESTORE animation.
-        darkModeIcon.classList.add('restore');
+        localStorage.setItem('theme', 'light');
+        if (darkModeIcon) {
+            darkModeIcon.classList.add('restore');
+        }
     } else {
         // If it WAS light, we are now entering DARK mode (Matcha Spill)
         // We need to run the SPILL animation.
-        darkModeIcon.classList.add('spill');
+        localStorage.setItem('theme', 'dark');
+        if (darkModeIcon) {
+            darkModeIcon.classList.add('spill');
+        }
     }
 }
 

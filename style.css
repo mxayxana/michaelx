@@ -46,6 +46,65 @@ body.dark-mode-activate .dark-mode {
     color: rgba(246, 244, 243, 1);
 }
 
+/* ==========================================
+   DARK MODE COLOR-SWAP OVERRIDES
+   ========================================== */
+
+/* 1. Main Background becomes Matcha Green */
+body.dark-mode-active {
+    background-color: rgba(136, 153, 130, 1); /* Matcha Green */
+}
+
+/* 2. What was GREEN (Headings, Titles, Accents) -> Becomes BROWN */
+body.dark-mode-active .about-title,
+body.dark-mode-active h1,
+body.dark-mode-active h2,
+body.dark-mode-active h3,
+body.dark-mode-active th {
+    color: rgba(102, 51, 0, 1); /* Mocha Brown */
+}
+
+/* 3. What was BROWN (Body text, list items, dates) -> Becomes CREAM/WHITE */
+body.dark-mode-active p,
+body.dark-mode-active td,
+body.dark-mode-active li {
+    color: rgba(246, 244, 243, 1); /* Cream */
+}
+
+/* 4. Borders & Containers (Make them pop against the green background) */
+body.dark-mode-active .category-item,
+body.dark-mode-active table,
+body.dark-mode-active .right-column {
+    border-color: rgba(102, 51, 0, 1); /* Mocha Brown borders */
+}
+
+/* 5. The Central Teahouse Emblem Badge */
+body.dark-mode-active .teahouse-badge, /* update this to match your badge's actual class/id */
+body.dark-mode-active .about-sub-header div { 
+    background-color: rgba(136, 153, 130, 1);
+    border: 4px solid rgba(102, 51, 0, 1);
+    color: rgba(246, 244, 243, 1);
+}
+
+body.dark-mode-active .title p {
+    color: rgba(102, 51, 0, 1);
+}
+
+/* ==========================================
+   DARK MODE: Back Arrow States
+   ========================================== */
+
+/* 1. Default Dark Mode State: Cream */
+body.dark-mode-active .back-icon {
+    color: rgba(246, 244, 243, 1); /* Cream */
+    transition: color 0.3s ease;   /* Smooth color transition */
+}
+
+/* 2. Hover State in Dark Mode: Brown */
+body.dark-mode-active .back-icon:hover {
+    color: rgba(102, 51, 0, 1);     /* Mocha Brown */
+}
+
 /* Spill animation */
 /* Add transition properties to the icon */
 .dark-mode svg {
@@ -499,7 +558,7 @@ table:not(.summary-table) td:last-child {
     align-items: center;
     padding: 15px 25px;
     cursor: pointer; /* Indicates it's clickable */
-    background-color: rgba(246, 244, 243, 1); /* Light background for the header */
+    background-color: transparent; /* Light background for the header */
     color: rgba(102, 51, 0, 1);
     font-family: 'Kodchasan', sans-serif;
     font-weight: lighter;
