@@ -146,6 +146,12 @@ body.dark-mode-active .back-icon:hover {
     }
 }
 
+/* Kills any accidental page-load transition animations */
+body.preload,
+body.preload * {
+    transition: none !important;
+}
+
 .dark-mode svg.spill {
     /* Apply the animation */
     animation-name: spill-and-return;
